@@ -23,8 +23,8 @@ ID_PRICE_FILES: List[str] = [
 ]
 
 LOAD_FILES: dict[str, str] = {
-    "Standard (Ladepark)": "data/simulierter_lastgang_ladepark_15min.xlsx",
-    "Erhöht (Test)": "data/simuliert_erhoeht_test.xlsx",
+    "Standard-Lastgang (simuliert)": "data/simulierter_lastgang_ladepark_15min.xlsx",
+    "Erhöhter Lastgang (simuliert)": "data/simuliert_erhoeht_test.xlsx",
 }
 
 CONFIG_EXCEL_FILE: str = "data/batteriekonfiguration_socomec_sunsys.xlsx"
@@ -58,7 +58,7 @@ def _to_float_series(series: pd.Series) -> pd.Series:
 def load_and_prepare_data(
     da_price_filepaths: List[str] = DA_PRICE_FILES,
     id_price_filepaths: List[str] = ID_PRICE_FILES,
-    load_filepath: str = LOAD_FILES["Standard (Ladepark)"],
+    load_filepath: str = next(iter(LOAD_FILES.values())),
 ) -> pd.DataFrame:
     """
     Lädt Day-Ahead-Preise, Intraday-15-Min-Durchschnittspreise (2023–2025)
@@ -229,7 +229,7 @@ def load_storage_configurations(
 # 3. DIREKTTEST
 # ==============================================================================
 if __name__ == "__main__":
-    df_ts = load_model_timeseries("Standard (Ladepark)")
+    df_ts = load_model_timeseries(next(iter(LOAD_FILES)))
     print(f"Zeitreihen geladen: {len(df_ts)} Zeilen ({df_ts.index.min()} bis {df_ts.index.max()})")
     print(df_ts.head())
 
