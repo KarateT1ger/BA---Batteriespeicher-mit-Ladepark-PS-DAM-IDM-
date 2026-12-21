@@ -1,6 +1,7 @@
+streamlit
 pandas
 numpy
-pulp
-openpyxl
-streamlit
+scipy>=1.11
 plotly
+matplotlib
+openpyxl
